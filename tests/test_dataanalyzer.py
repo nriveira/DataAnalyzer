@@ -24,7 +24,7 @@ os.environ["XDG_CONFIG_HOME"] = tempfile.mkdtemp(prefix="dataanalyzer_test_confi
 
 from dataanalyzer import analysis as an  # noqa: E402
 from dataanalyzer import io as dio  # noqa: E402
-from dataanalyzer import channels, csd, dentate, detect, features, live, phase, probe, sections, server, sorting, spikes, stim, swr, triggered  # noqa: E402
+from dataanalyzer import channels, csd, dentate, detect, features, latency, live, phase, probe, sections, server, sorting, spikes, stim, swr, triggered  # noqa: E402
 
 TESTS = []
 
@@ -1666,6 +1666,39 @@ def server_endpoints_end_to_end():
         finally:
             srv.shutdown()
             srv.server_close()
+
+
+@test
+def latency_ttl_chain_and_stim_response():
+    """TTL3 -> TTL1 -> TTL2 chained per trial; the stimulus artefact found after the input's own artefact."""
+    fs, n, k = 30000.0, 30000 * 12, 8
+    rng = np.random.default_rng(3)
+    data = rng.normal(0, 5, (n, k))
+    t_in = np.arange(1.0, 11.0, 0.5)
+    det = t_in + 0.0003
+    stim = det + rng.uniform(0.008, 0.015, t_in.size)
+    gain = rng.uniform(0.5, 1.5, k)
+    for a, s in zip(t_in, stim):
+        i = int(round(a * fs))
+        data[i:i + 60] += 5000 * gain * np.exp(-np.arange(60) / 10.0)[:, None]      # the input's artefact, 2 ms
+        j = int(round(s * fs))
+        data[j + 1] += 2000 * gain                                                  # the stimulus, one sample later
+        data[j + 8] -= 1000 * gain
+    ts = dio.TimeSeries(np.arange(n) / fs, data, names=[f"CH{i + 1}" for i in range(k)], fs=fs, units=["uV"] * k)
+    ts.stream = "S"
+    pulses = np.sort(np.r_[stim, stim + 0.000233])                                   # each stimulus as two 0.1 ms pulses
+    ts.ttl = [dict(source="Board", stream="S", line=3, on=t_in, off=t_in + 0.001),
+              dict(source="Ripple Detector", stream="S", line=1, on=np.r_[det, 11.5], off=np.r_[det, 11.5] + 0.01),
+              dict(source="Board", stream="S", line=2, on=pulses, off=pulses + 0.0001)]
+    m = latency.measure(ts)
+    assert m["n"] == {"input": 20, "detection": 21, "stimulation": 20, "matched": 20} and m["unmatched_det"] == 1
+    assert np.allclose(m["detection"], 0.3, atol=0.04) and np.allclose(m["full"], m["detection"] + m["stimulation"])
+    assert np.allclose(m["t_stim"], stim, atol=1 / fs)
+    r = latency.stim_response(ts, m["t_in"], t_stim=m["t_stim"])
+    assert 1.0 < r["guard_ms"] < 6.0 and not r["hidden"].any()
+    assert np.allclose(r["peak"] - stim, 1 / fs, atol=1.5 / fs) and np.allclose(r["onset"], stim, atol=1.5 / fs)
+    late = latency.stim_response(ts, m["t_in"], t_stim=m["t_in"] + 0.0005)          # a TTL2 inside the input's artefact
+    assert late["hidden"].all()
 
 
 # ---------------------------------------------------------------- runner
