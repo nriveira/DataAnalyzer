@@ -1,0 +1,32 @@
+# Abbreviated comparison: three setups only, full latency only (digital input TTL3 -> trigger TTL2), from the
+# 1026 (Windows) and 1027MAC (macOS) sessions of latency_comparison/1027_macos_vs_windows. Measured as there:
+# pulses on TTL2 not merged, pulses shorter than 1 ms (a 0.03 ms glitch) dropped.
+# Note the detector settings differ between the OSes (macOS GLANCE pulse_sds 3, Windows 5).
+analysis = "latency_paper_figures"
+title = "Full closed-loop latency, three setups (SalineLatencyTest1026 / 1027MAC)"
+x_label = "Digital input TTL pulse → trigger pulse (ms)"
+
+[recordings]
+"GLANCE-DS64" = {path = "Saline/SalineLatencyTest1026/2026-10-26_13-33-21", lines = [3, 1, 2], merge_ms = 0.0, min_ms = 1.0}
+"GLANCE-MAC32" = {path = "Saline/SalineLatencyTest1027MAC/2026-10-27_12-22-20", lines = [3, 1, 2], merge_ms = 0.0, min_ms = 1.0}
+"Intan-DS64" = {path = "Saline/SalineLatencyTest1026/2026-10-26_14-01-41", lines = [3, 1, 2], merge_ms = 0.0, min_ms = 1.0}
+
+[labels]
+"GLANCE-DS64" = "GLANCE · DirectSound 64"
+"GLANCE-MAC32" = "GLANCE · macOS 32"
+"Intan-DS64" = "Intan · DirectSound 64"
+
+[colors]
+"GLANCE-DS64" = "#56B4E9"
+"GLANCE-MAC32" = "#0072B2"
+"Intan-DS64" = "#E69F00"
+
+[[figures]]
+name = "all_three"
+pairs = [["GLANCE-DS64", "GLANCE-MAC32", "Intan-DS64"]]
+size_in = [4.5, 3.0]
+
+[[figures]]
+name = "pairwise"
+pairs = [["GLANCE-DS64", "Intan-DS64"], ["GLANCE-DS64", "GLANCE-MAC32"], ["Intan-DS64", "GLANCE-MAC32"]]
+size_in = [10.0, 2.8]

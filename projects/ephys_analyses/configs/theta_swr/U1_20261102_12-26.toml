@@ -1,0 +1,56 @@
+# Ported from notebooks/theta_swr_20261102.ipynb: the notebook's settings. Paths: 'data:<path>' is relative to data_root in paths.toml;
+# 'py:<literal>' is a Python literal (None, a tuple, a table with tuple keys).
+analysis = "theta_swr"
+title = "U1, 11-02 12:26: theta by depth, and ripples on every contact"
+notes = """The 34-minute recording of 2026-11-02 12:26 (raw branch, Record Node 110: Channel Map only). `where_in_hippocampus.ipynb`
+places it where 10-31 13:30 was (theta profile within 10–40 µm), which reads as tip near the fissure, *s. radiatum* below
+~425 µm and the presumed *s. pyramidale* at ~500–570 µm above the tip. This notebook looks at that recording alone:
+
+1. **Theta.** High-amplitude theta events, raw on every contact, the same events band-passed 4–10 Hz, their cycle average by
+   depth, its CSD (with how far contact gain errors move it), and theta phase and amplitude by depth.
+2. **Ripples.** The 150–250 Hz amplitude on every contact over the whole recording, a ripple detection run on **each contact
+   separately**, and from the events found: on which contacts they are largest, whether they are local, and every kept event on
+   its own (raw, 150–250 Hz and the CSD of its 150–250 Hz signal), whether they come at rest (ripples do) or during theta (they should not), and the online
+   Ripple Detector's pulses against them.
+
+Contacts left out: those the project's channel check flags, the coupled group at 575–700 µm and A_CH3 (the capacitive,
+poorly connected contacts of the 11-02 impedance test) and the three flagged in most recordings. They are drawn in vermillion."""
+source_notebook = "notebooks/theta_swr_20261102.ipynb"
+
+[params]
+INK = "0.15"
+FLAG = "#D55E00"
+MARK = "#0072B2"
+REC = { "label" = "11-02 12:26", "path" = "data:U1/20261102TestRecording/2026-11-02_12-26-04/Record Node 110", "stream" = "BroadbandStream-A" }
+COUPLED = ["A_CH30", "A_CH2", "A_CH31", "A_CH1", "A_CH32", "A_CH10"]
+CAPACITIVE = ["A_CH3"]
+ALWAYS_OUT = ["A_CH25", "A_CH5", "A_CH21"]
+FS_TARGET = 1250.0
+LANE_UM = 25.0
+THETA = "py:(6.0, 10.0)"
+BAND = "py:(4.0, 10.0)"
+DELTA = "py:(1.0, 4.0)"
+TOP_FRAC = 0.2
+MIN_CYCLES = 3
+HALF_MS = 190.0
+OUTLIER_MAD = 6.0
+MIN_PLV = 0.5
+CSD_WIN_UM = 125.0
+CSD_GAIN_SD = 0.1
+RIP = "py:(150.0, 250.0)"
+RIP_SMOOTH_MS = 8.0
+Z_PEAK = 5.0
+Z_EDGE = 2.0
+RIP_MS = "py:(15.0, 100.0)"
+MERGE_MS = 30.0
+GLOBAL_Z = 3.0
+GROUP_Z = 3.0
+FAR_UM = 200.0
+LOCAL_Z = 5.0
+TRANS_Z = 6.0
+LINE_MAX = 0.5
+SW_BAND = "py:(1.0, 40.0)"
+TTL_BLANK_MS = 5.0
+SW_HALF_MS = 250.0
+RIP_CSD_WIN_UM = 75.0
+OUT = "path:figures/u1_20261102_ripples"

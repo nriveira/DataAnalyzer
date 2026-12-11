@@ -1,0 +1,32 @@
+# Abbreviated comparison: three setups only, full latency only (input TTL pulse -> stimulation trigger pulse).
+# GLANCE and Intan on Windows with DirectSound at 64 samples / 96 kHz, and GLANCE on macOS with CoreAudio at 32 samples / 96 kHz;
+# all three with the LaserHat output, read back on TTL2.
+analysis = "latency_paper_figures"
+title = "Full closed-loop latency, three setups (SalineLatencyTest1031)"
+base = "Saline/SalineLatencyTest1031"
+x_label = "Input TTL pulse → stimulation trigger pulse (ms)"
+
+[recordings]
+"GLANCE-96kHz-64s" = [3, 1, 2]
+"GLANCE-96kHz-32s" = [3, 1, 2]
+"Intan-96kHz-64s" = [3, 1, 2]
+
+[labels]
+"GLANCE-96kHz-64s" = "GLANCE · DirectSound 64"
+"GLANCE-96kHz-32s" = "GLANCE · macOS 32"
+"Intan-96kHz-64s" = "Intan · DirectSound 64"
+
+[colors]                 # the latency_head_to_head colours
+"GLANCE-96kHz-64s" = "#56B4E9"
+"GLANCE-96kHz-32s" = "#0072B2"
+"Intan-96kHz-64s" = "#E69F00"
+
+[[figures]]
+name = "all_three"
+pairs = [["GLANCE-96kHz-64s", "GLANCE-96kHz-32s", "Intan-96kHz-64s"]]
+size_in = [4.5, 3.0]
+
+[[figures]]
+name = "pairwise"
+pairs = [["GLANCE-96kHz-64s", "Intan-96kHz-64s"], ["GLANCE-96kHz-64s", "GLANCE-96kHz-32s"], ["Intan-96kHz-64s", "GLANCE-96kHz-32s"]]
+size_in = [10.0, 2.8]

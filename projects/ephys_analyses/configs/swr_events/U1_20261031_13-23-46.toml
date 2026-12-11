@@ -1,0 +1,35 @@
+# Ported from notebooks/swr_events_1323.ipynb: the notebook's settings. Paths: 'data:<path>' is relative to data_root in paths.toml;
+# 'py:<literal>' is a Python literal (None, a tuple, a table with tuple keys).
+analysis = "swr_events"
+title = "Detected SWR events: overlays and an event viewer"
+notes = """A closed-loop recording writes the same 32 electrodes twice, once per branch of the signal chain:
+
+- **the raw branch** — a Record Node that only reorders the channels (Channel Map) — is what this notebook reads the
+  data from;
+- **the detection branch** — a Bandpass Filter in front of the online **Ripple Detector** and a Record Node after it —
+  holds the band-passed signal the detector actually saw, and the detector's output TTL line: one pulse per detection.
+
+The notebook takes the detections from the TTL line and asks what the raw signal looks like at them: every event
+overlaid on the detection channel, the averages over the whole probe by depth (wideband LFP, ripple-band power,
+spiking, CSD) against random times, the standard offline detector run on the same channel and compared event by
+event, and a viewer that draws every detection. The depth indicators of `where_am_i.ipynb` are run on the raw branch
+separately (`where_am_i_<date>.ipynb`)."""
+source_notebook = "notebooks/swr_events_1323.ipynb"
+
+[params]
+FOLDER = "data:U1/20261031TestDetection"
+SESSION = "2026-10-31_13-23-46"
+HALF_MS = 200.0
+RIPPLE = "py:(150.0, 250.0)"
+SPIKE_BAND = "py:(300.0, 3000.0)"
+SHARP = "py:(1.0, 40.0)"
+BIN_MS = 1.0
+N_CONTROL = "py:None"
+SEED = 0
+FS_LFP = 1250.0
+TOL_MS = 50.0
+PYR_CH = "A_CH12"
+SPEC_DEC = 12
+SPEC_MS = 150.0
+PAGE = 48
+VIEW_MS = 100.0

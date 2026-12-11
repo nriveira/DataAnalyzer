@@ -1,0 +1,6 @@
+# Where the data and the DataAnalyzer code live. Every config names its recordings relative to data_root,
+# so moving the data (or this folder) means changing these two lines, or setting the environment variables
+# EPHYS_DATA_ROOT / DATAANALYZER. A paths.local.toml next to this file (git-ignored) overrides both.
+
+data_root = "/Volumes/Extreme/RippleDetection"
+dataanalyzer = "../.."        # the DataAnalyzer repository (relative to this file): the loader, detectors, CSD, latency

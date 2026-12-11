@@ -1,0 +1,78 @@
+# U1, 2026-11-04: closed-loop stimulation test. The online Ripple Detector (input 22 = A_CH22) had the same
+# settings in every session from 16:43 on; what changed between sessions is the stimulation. 15:21 and 17:37 were
+# recorded without the stimulating device connected: they are the controls (`control = true`).
+title = "U1 closed-loop stimulation, 2026-11-04"
+
+[data]
+root = "/Volumes/Extreme/RippleDetection/U1/20261104STIMTEST"
+node = "Record Node 110"          # Channel Map only (raw, depth order); node 121 is band-passed 150–250 Hz
+fs = 1250.0                       # every analysis runs on the signal decimated to this rate
+
+[probe]
+name = "a1x32-poly2"
+# left out in every session on top of the automatic channel check:
+# the coupled group at 575–700 µm and A_CH3 (capacitive at 1 kHz in the 11-02 impedance test),
+# A_CH21 (open, 14.8 MΩ), A_CH5 and A_CH25 (flagged in most recordings)
+exclude = ["A_CH30", "A_CH2", "A_CH31", "A_CH1", "A_CH32", "A_CH10", "A_CH3", "A_CH21", "A_CH5", "A_CH25"]
+
+[detection]
+online_source = "Ripple Detector"
+online_line = 1
+online_contact = "A_CH22"         # ripple_input 22 on the un-mapped branch = headstage input 22
+layer = ["A_CH22", "A_CH11", "A_CH23"]               # 500–550 µm, the presumed s. pyramidale (11-02)
+radiatum = ["A_CH18", "A_CH16", "A_CH17", "A_CH6"]   # 275–350 µm, where the sharp wave was largest (11-02)
+consensus_sd = 3.0
+artefact_factor = 10.0           # samples where the median over contacts of |x − median| / robust SD exceeds this are unusable (± 0.5 s)
+contact_artefact_factor = 20.0   # and, for the contacts a detector reads, samples beyond this many robust SDs on that contact
+match_before_ms = 20.0            # an online detection matches an offline event from start − this ...
+match_after_ms = 20.0             # ... to end + this
+
+[stimulation]
+source = "GLANCE"                 # stimulator command read back on the acquisition board
+line = 2
+train_gap_ms = 50.0               # pulses closer than this are one stimulus (the pair of 0.1 ms pulses)
+max_latency_ms = 50.0             # a detection counts as stimulated when a stimulus follows within this
+blank_ms = [-1.0, 5.0]            # electrical artefact replaced by a slope-matched cubic, from onset − 1 ms to offset + 5 ms
+blank_max_width_ms = 5.0          # only stimuli shorter than this are blanked (the 179 ms pulse of 15:21 has no artefact)
+
+[[sessions]]
+folder = "2026-11-04_15-21-42"
+label = "15:21"
+control = true                    # stimulator not connected: TTL2 carries the 179 ms command pulses only
+notes = "control: stimulator not connected (TTL2 command pulses only); detector time_thresh 10 ms, adaptive baseline off"
+
+[[sessions]]
+folder = "2026-11-04_16-43-41"
+label = "16:43"
+notes = "pulse pair per detection; artefact ~4.8 mV"
+
+[[sessions]]
+folder = "2026-11-04_17-05-26"
+label = "17:05"
+notes = "pulse pair per detection; artefact ~1.8 mV"
+
+[[sessions]]
+folder = "2026-11-04_17-12-30"
+label = "17:12"
+notes = "pulse pair per detection; artefact ~2.9 mV"
+
+[[sessions]]
+folder = "2026-11-04_17-17-49"
+label = "17:17"
+notes = "pulse pair per detection; artefact ~3.6 mV (laser_trigger 0 in settings.xml)"
+
+[[sessions]]
+folder = "2026-11-04_17-24-53"
+label = "17:24"
+notes = "pulse pair per detection; artefact ~3.8 mV"
+
+[[sessions]]
+folder = "2026-11-04_17-31-22"
+label = "17:31"
+notes = "pulse pair per detection; artefact ~4.7 mV"
+
+[[sessions]]
+folder = "2026-11-04_17-37-47"
+label = "17:37"
+control = true                    # stimulator not connected
+notes = "control: stimulator not connected"

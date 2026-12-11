@@ -1,0 +1,126 @@
+# Ported from notebooks/latency_comparison_1027MAC.ipynb. Paths are relative to data_root in paths.toml.
+analysis = "latency_comparison"
+title = "Closed-loop latency: macOS vs Windows (SalineLatencyTest1027MAC, SalineLatencyTest1026)"
+notes = """The same 2 × 2 design (GLANCE / Intan × small / large audio buffer) on two operating systems: macOS (CoreAudio, 32 samples at
+96 kHz or 160 at 48 kHz) and Windows (DirectSound 64 at 96 kHz or Windows Audio 144 at 48 kHz). Lines are the same in both: digital input
+`TTL3`, OpenEphys detection time Ripple Detector `TTL1`, trigger `TTL2`. The detector settings are **not** the same across operating
+systems: on macOS GLANCE runs at `pulse_sds` 3 (5 on Windows), and the two macOS Intan sessions read `ripple_input` 4 (CH4) at
+`pulse_sds` 8 and 10. Pooled by operating system, by acquisition system and by buffer size."""
+stim_merge_ms = 0.0
+stim_min_ms = 1.0            # drops a 0.03 ms glitch on TTL2
+max_lat_ms = 50.0
+grid_ms = 10.0
+group_keys = ["os", "system", "buffer_size"]
+
+[[sessions]]
+label = "macOS · GLANCE · CoreAudio 32 @ 96k"
+os = "macOS"
+buffer_size = "small"
+driver = "CoreAudio"
+system = "GLANCE"
+path = "Saline/SalineLatencyTest1027MAC/2026-10-27_12-22-20"
+stream = "BroadbandStream"
+show = "A_CH1"
+audio = ["GLANCE Neuro", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["GLANCE Neuro", 2]
+input = ["BroadbandStream", "A_CH1"]
+
+[[sessions]]
+label = "macOS · GLANCE · CoreAudio 160 @ 48k"
+os = "macOS"
+buffer_size = "large"
+driver = "CoreAudio"
+system = "GLANCE"
+path = "Saline/SalineLatencyTest1027MAC/2026-10-27_12-33-39"
+stream = "BroadbandStream"
+show = "A_CH1"
+audio = ["GLANCE Neuro", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["GLANCE Neuro", 2]
+input = ["BroadbandStream", "A_CH1"]
+
+[[sessions]]
+label = "macOS · Intan · CoreAudio 32 @ 96k"
+os = "macOS"
+buffer_size = "small"
+driver = "CoreAudio"
+system = "Intan RHD USB"
+path = "Saline/SalineLatencyTest1027MAC/2026-10-27_12-47-56"
+stream = "Rhythm Data"
+show = "CH1"
+audio = ["Intan RHD USB", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["Intan RHD USB", 2]
+input = ["Rhythm Data", "CH4"]   # ripple_input 4 on these two (1 everywhere else)
+
+[[sessions]]
+label = "macOS · Intan · CoreAudio 160 @ 48k"
+os = "macOS"
+buffer_size = "large"
+driver = "CoreAudio"
+system = "Intan RHD USB"
+path = "Saline/SalineLatencyTest1027MAC/2026-10-27_12-59-00"
+stream = "Rhythm Data"
+show = "CH1"
+audio = ["Intan RHD USB", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["Intan RHD USB", 2]
+input = ["Rhythm Data", "CH4"]   # ripple_input 4 on these two (1 everywhere else)
+
+[[sessions]]
+label = "Windows · GLANCE · DirectSound 64 @ 96k"
+os = "Windows"
+buffer_size = "small"
+driver = "DirectSound"
+system = "GLANCE"
+path = "Saline/SalineLatencyTest1026/2026-10-26_13-33-21"
+stream = "BroadbandStream"
+show = "A_CH1"
+audio = ["GLANCE Neuro", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["GLANCE Neuro", 2]
+input = ["BroadbandStream", "A_CH1"]
+
+[[sessions]]
+label = "Windows · GLANCE · Windows 144 @ 48k"
+os = "Windows"
+buffer_size = "large"
+driver = "Windows Audio"
+system = "GLANCE"
+path = "Saline/SalineLatencyTest1026/2026-10-26_13-44-54"
+stream = "BroadbandStream"
+show = "A_CH1"
+audio = ["GLANCE Neuro", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["GLANCE Neuro", 2]
+input = ["BroadbandStream", "A_CH1"]
+t_range = [0.0, 557.0]   # from 557 s the trigger line ran a free 560 ms train, unrelated to the detections
+
+[[sessions]]
+label = "Windows · Intan · DirectSound 64 @ 96k"
+os = "Windows"
+buffer_size = "small"
+driver = "DirectSound"
+system = "Intan RHD USB"
+path = "Saline/SalineLatencyTest1026/2026-10-26_14-01-41"
+stream = "Rhythm Data"
+show = "CH1"
+audio = ["Intan RHD USB", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["Intan RHD USB", 2]
+input = ["Rhythm Data", "CH1"]
+
+[[sessions]]
+label = "Windows · Intan · Windows 144 @ 48k"
+os = "Windows"
+buffer_size = "large"
+driver = "Windows Audio"
+system = "Intan RHD USB"
+path = "Saline/SalineLatencyTest1026/2026-10-26_14-13-43"
+stream = "Rhythm Data"
+show = "CH1"
+audio = ["Intan RHD USB", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["Intan RHD USB", 2]
+input = ["Rhythm Data", "CH1"]

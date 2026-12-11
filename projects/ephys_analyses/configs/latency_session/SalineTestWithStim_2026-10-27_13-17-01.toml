@@ -1,0 +1,16 @@
+# Ported from notebooks/latency_session.ipynb. Paths are relative to data_root in paths.toml.
+analysis = "latency_session"
+title = "Closed-loop latency: one session (SalineTestWithStim 2026-10-27_13-17-01)"
+notes = """The standard figures for one latency recording: TTL3 input (the test pulse), TTL1 detection (the Ripple Detector firing,
+Open Ephys's detection time) and TTL2 stimulation (the stimulator triggered). Detection = TTL3 → TTL1, stimulation = TTL1 → TTL2,
+full = TTL3 → TTL2. In SalineTestWithStim the stimulus itself reached the electrodes, so `latency.stim_response` also measures
+TTL3 → stimulus peak and the output delay TTL2 → stimulus peak."""
+session = "Saline/SalineTestWithStim/2026-10-27_13-17-01"
+stream = ""              # empty: the loader's default (the broadband stream)
+show = ""                # electrode in the raw-trace figures; empty: the one the Ripple Detector reads (ripple_input)
+t_range = []             # [t0, t1] seconds on the recording's clock; empty: all
+max_ms = 50.0
+merge_ms = 1.0           # joins the two short pulses a stimulator writes per stimulus
+min_ms = 0.05            # drops trigger-line glitches
+response = true          # look for the stimulus in the recording
+threshold_sd = 20.0      # robust SDs of the pre-input median |first difference| across electrodes

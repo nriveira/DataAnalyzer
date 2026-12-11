@@ -1,0 +1,66 @@
+# Ported from notebooks/theta_csd.ipynb: the notebook's settings. Paths: 'data:<path>' is relative to data_root in paths.toml;
+# 'py:<literal>' is a Python literal (None, a tuple, a table with tuple keys).
+analysis = "theta_csd"
+title = "Theta CSD from the probe geometry"
+notes = """> **Do not use the CSD results in this notebook.** With this kernel the estimate is close to the mean-centred LFP (r = 0.96–0.97 at the theta trough), and it spreads a localised current along the whole probe, so the upper stripes and the sink–source crossing are not measured currents. The colour map is also reversed: sinks are drawn red, not blue as written below. See `where_in_hippocampus.ipynb`.
+
+# Theta CSD from the probe geometry
+
+A current source density profile says where along the probe current enters and leaves the tissue, which makes it
+independent of the reference and of anything volume-conducted. During theta in dorsal CA1 it has a known shape: a strong
+sink in *stratum lacunosum-moleculare* near the fissure (entorhinal input), and return sources and rhythmic currents
+around *s. pyramidale* and *s. radiatum*.
+
+**Why the geometry matters.** The A1x32-Poly2 is one line of 32 contacts in a **zigzag**: each contact is 25 µm deeper than
+the last and 43 µm to the side of it. A second difference along the sequence assumes they all lie on a straight line,
+so any difference between the left and right contacts becomes a checkerboard; a CSD of each column alone is free of that
+but throws away half the depth sampling (50 µm). Here the contacts are used **together at their true (x, depth)
+positions**: a kernel CSD (kCSD; Potworowski et al. 2012). The tissue is modelled as a smooth sum of Gaussian current
+sources around the probe, the potential each would produce at every contact is computed from the real distance
+to that contact, and the sources are fitted to the recorded LFP with ridge regression. So:
+
+- the 43 µm offset is in the forward model, and the output has 25 µm depth sampling;
+- a left-out contact is simply absent, nothing is interpolated into the data;
+- a free constant over the contacts absorbs whatever is shared through the reference;
+- sources extend beyond the probe, so a far generator is not forced onto the end contacts;
+- the smoothing is not a free choice: source widths and the ridge are set by **leave-one-contact-out** prediction, which
+  also shows which contacts the model cannot predict (a gain error or a bad contact).
+
+The fit from each column alone is kept as a check: real laminar currents appear in both.
+
+**High-amplitude theta.** Stretches where the theta envelope on the largest-theta contact is in its top `TOP_FRAC` for at
+least `MIN_CYCLES` cycles; each trough of the reference there is one cycle. Cycles with an outlying deflection on any
+contact are dropped, and every map is split into odd and even cycles to show how repeatable it is. Conductivity is not
+applied, so values are relative (µV/mm²), sinks negative."""
+source_notebook = "notebooks/theta_csd.ipynb"
+
+[params]
+BASE = "data:U1/20261031TestDetection"
+COUPLED = ["A_CH30", "A_CH2", "A_CH31", "A_CH1", "A_CH32", "A_CH10"]
+RECORDINGS = [
+  { "label" = "10-31 11:39", "path" = "data:U1/20261031TestDetection/2026-10-31_11-39-23/Record Node 110", "stream" = "BroadbandStream-A", "pyr" = "A_CH24", "exclude" = [] },
+  { "label" = "10-31 12:04", "path" = "data:U1/20261031TestDetection/2026-10-31_12-04-09/Record Node 110", "stream" = "BroadbandStream-A", "pyr" = "A_CH6", "exclude" = [] },
+  { "label" = "10-31 12:09", "path" = "data:U1/20261031TestDetection/2026-10-31_12-09-49/Record Node 110", "stream" = "BroadbandStream-A", "pyr" = "A_CH6", "exclude" = [] },
+  { "label" = "10-31 12:15", "path" = "data:U1/20261031TestDetection/2026-10-31_12-15-04/Record Node 110", "stream" = "BroadbandStream-A", "pyr" = "A_CH6", "exclude" = [] },
+  { "label" = "10-31 12:20", "path" = "data:U1/20261031TestDetection/2026-10-31_12-20-32/Record Node 110", "stream" = "BroadbandStream-A", "pyr" = "A_CH6", "exclude" = [] },
+  { "label" = "10-31 13:16", "path" = "data:U1/20261031TestDetection/2026-10-31_13-16-45/Record Node 110", "stream" = "BroadbandStream-A", "pyr" = "A_CH12", "exclude" = ["A_CH30", "A_CH2", "A_CH31", "A_CH1", "A_CH32", "A_CH10"] },
+  { "label" = "10-31 13:23", "path" = "data:U1/20261031TestDetection/2026-10-31_13-23-46/Record Node 110", "stream" = "BroadbandStream-A", "pyr" = "A_CH12", "exclude" = ["A_CH30", "A_CH2", "A_CH31", "A_CH1", "A_CH32", "A_CH10"] },
+  { "label" = "10-31 13:30", "path" = "data:U1/20261031TestDetection/2026-10-31_13-30-58/Record Node 110", "stream" = "BroadbandStream-A", "pyr" = "A_CH12", "exclude" = ["A_CH30", "A_CH2", "A_CH31", "A_CH1", "A_CH32", "A_CH10"] },
+]
+PAIR = "py:('10-31 12:20', '10-31 13:30')"
+FS_TARGET = 1250.0
+THETA = "py:(6.0, 10.0)"
+LFP_BAND = "py:(1.0, 40.0)"
+TOP_FRAC = 0.2
+MIN_CYCLES = 3
+HALF_MS = 190.0
+MAX_GAP_UM = 100.0
+OUTLIER_MAD = 6.0
+N_BOOT = 300
+SEED = 0
+AXIS_X = 21.5
+CONTACT_R_UM = 7.5
+MASK_UM = 60.0
+RZ_GRID = "py:(25.0, 40.0, 60.0, 90.0)"
+RL_GRID = "py:(40.0, 80.0, 200.0)"
+MIN_OVERLAP_UM = 300.0

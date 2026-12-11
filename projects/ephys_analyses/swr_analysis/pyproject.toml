@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swr-analysis"
+version = "0.1.0"
+description = "Offline analysis of closed-loop sharp-wave ripple experiments recorded with Open Ephys"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+notebook = ["jupyter", "nbconvert"]
+test = ["pytest"]
+
+[project.scripts]
+swr-analysis = "swr_analysis.__main__:main"
+
+[tool.setuptools]
+packages = ["swr_analysis"]

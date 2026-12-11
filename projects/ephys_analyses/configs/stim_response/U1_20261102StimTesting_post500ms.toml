@@ -1,0 +1,35 @@
+# Ported from projects/stim_response (run_all.py --all). Paths are relative to data_root in paths.toml.
+analysis = "stim_response"
+title = "U1 20261102StimTesting: response to stimulation, every session, −50 to +500 ms"
+notes = """Each recording is 32 headstage channels (Intan RHD USB, A1x32-Poly2) with a stimulus every 5.042 s (slots skipped).
+**No TTL was recorded** (every TTL file is empty, the ADCs were off), so the stimuli are found from their artefact on Record
+Node 102 (Channel Map + common average reference: `stim.stim_artifacts`, a fast edge on at least half of the electrodes at the
+same sample) and t = 0 is the artefact onset. Those times are used on every node: 102 (depth order, CAR) and 112 (raw,
+headstage order, from 14:11 on). Each trial minus its mean over the 50 ms before the stimulus; optionally notched at 60 Hz
+(+ harmonics to 300 Hz) or low-passed at 300 Hz after bridging the first 1 ms of the artefact with a straight line.
+The raw data show the stimulus as a ~10 ms pulse with a sharp edge at each end (10.02 ms apart), the same shape on every contact:
+the first ~10 ms after t = 0 on the raw node is the stimulus, not a response. The chance level starts at 2 ms, so it includes it.
+CSD per probe column: 16 sites 50 µm apart (x = 0 µm with the tip, x = 43 µm), second spatial derivative with Vaknin edges."""
+data = "U1/20261102StimTesting"
+sessions = []               # empty: every session in the folder
+nodes = [102, 112]          # 102 = Channel Map + CAR (depth order), 112 = raw (headstage order)
+pre_ms = 50.0
+post_ms = 500.0
+times_node = 102            # the stimuli are detected on this node and used on every node (one acquisition clock)
+ttl_line = -1               # -1: no TTL, find the stimuli from their artefact
+baseline = true
+blank_ms = 1.0              # before filtering, the artefact is bridged from -0.2 ms to this with a straight line
+n_random = 40               # sets of random-time trials for the chance level; 0 = skip
+bad = []                    # contacts to interpolate from their column neighbours in the CSD, e.g. ["CH21"]
+csd_smooth = true           # 3-point Hamming across sites
+
+[[filters]]
+label = "unfiltered"
+
+[[filters]]
+label = "notch 60 Hz"
+notch = 60.0
+
+[[filters]]
+label = "low-pass 300 Hz"
+lowpass = 300.0

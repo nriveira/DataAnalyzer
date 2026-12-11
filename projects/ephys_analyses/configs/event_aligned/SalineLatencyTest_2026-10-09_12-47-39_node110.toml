@@ -1,0 +1,39 @@
+# Ported from notebooks/event_aligned_SalineLatencyTest_2026-10-09_12-47-39_node110.ipynb. Recording paths are relative to data_root in paths.toml.
+analysis = "event_aligned"
+title = "Event-aligned responses: SalineLatencyTest_2026-10-09_12-47-39_node110"
+notes = "**Run on `SalineLatencyTest/2026-10-09_12-47-39`, Record Node 110** (BroadbandStream-A): the other branch, Channel Map only, so the signal is **unfiltered**; the Ripple Detector's TTL3 is read from Record Node 121. A copy of `event_aligned.ipynb` with this session's settings filled in and the outputs saved; re-running it needs the drive mounted."
+source_notebook = "notebooks/event_aligned_SalineLatencyTest_2026-10-09_12-47-39_node110.ipynb"
+recording = "Saline/SalineLatencyTest/2026-10-09_12-47-39"
+recording_index = 0
+stream = ""
+line_labels = { "0" = "trigger", "1" = "OpenEphys detection time" }
+
+[events]
+ttl_line = 0
+edge = "rising"
+merge_ms = 1.0
+min_width_ms = 0.0
+
+[cut]
+channel = "A_CH1"
+pre_ms = 20.0
+post_ms = 50.0
+band = []
+norm = "baseline"
+base_ms = 10.0
+pad_ms = 200.0
+max_events = 2000
+scale = 0.0
+
+[latency]
+ref_line = 1
+ref_edge = "rising"
+ref_merge_ms = 0.0
+max_lat_ms = 50.0
+lat_bin_ms = 0.5
+
+[raw]
+raw_channel = ""
+raw_pre_ms = 5.0
+raw_post_ms = 25.0
+raw_alpha = 0.2

@@ -1,0 +1,39 @@
+# Ported from notebooks/event_aligned_SalineLatencyTest1014_2026-10-14_15-57-01.ipynb. Recording paths are relative to data_root in paths.toml.
+analysis = "event_aligned"
+title = "Event-aligned responses: SalineLatencyTest1014_2026-10-14_15-57-01"
+notes = "**Run on `SalineLatencyTest1014/2026-10-14_15-57-01`** (Record Node 121, BroadbandStream): one Record Node, no Bandpass Filter; the OpenEphys detection time is Ripple Detector **TTL8** (`ripple_input` 38, the only setting changed from 15-35-52), the trigger TTL2. A copy of `event_aligned.ipynb` with this session's settings filled in and the outputs saved; re-running it needs the drive mounted."
+source_notebook = "notebooks/event_aligned_SalineLatencyTest1014_2026-10-14_15-57-01.ipynb"
+recording = "Saline/SalineLatencyTest1014/2026-10-14_15-57-01"
+recording_index = 0
+stream = ""
+line_labels = { "0" = "trigger", "1" = "OpenEphys detection time" }
+
+[events]
+ttl_line = 0
+edge = "rising"
+merge_ms = 1.0
+min_width_ms = 0.0
+
+[cut]
+channel = "A_CH1"
+pre_ms = 20.0
+post_ms = 50.0
+band = []
+norm = "baseline"
+base_ms = 10.0
+pad_ms = 200.0
+max_events = 2000
+scale = 0.0
+
+[latency]
+ref_line = 1
+ref_edge = "rising"
+ref_merge_ms = 0.0
+max_lat_ms = 50.0
+lat_bin_ms = 0.5
+
+[raw]
+raw_channel = ""
+raw_pre_ms = 5.0
+raw_post_ms = 25.0
+raw_alpha = 0.2

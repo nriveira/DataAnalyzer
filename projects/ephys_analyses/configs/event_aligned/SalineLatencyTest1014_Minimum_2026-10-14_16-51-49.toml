@@ -1,0 +1,53 @@
+# Ported from notebooks/event_aligned_SalineLatencyTest1014_Minimum_2026-10-14_16-51-49.ipynb. Recording paths are relative to data_root in paths.toml.
+analysis = "event_aligned"
+title = "Event-aligned responses: SalineLatencyTest1014_Minimum_2026-10-14_16-51-49"
+notes = "**Run on `SalineLatencyTest1014/Minimum/2026-10-14_16-51-49`** (Record Node 121, BroadbandStream for the TTLs and the stimulus artefact): the Ripple Detector reads the **LFP** signal (`ripple_input` 40 = LFP stream channel 5, `LFP_A_CH5`) with the FPGA set to **minimum phase** (settings.xml is identical to the linear-phase session apart from date and path; the setting is on the board), OpenEphys detection time **TTL8**, trigger TTL2, audio test signal on GPIO 6 = digital input (**TTL6**). The LFP stream's own Ripple Detector instance (TTL1) does not drive the stimulus and is not used. Steps 1–7 are the usual OpenEphys detection time → trigger analysis, section 8 the whole chain. Compared with the broadband and linear-phase sessions in `latency_comparison.ipynb`. Outputs saved; re-running needs the drive mounted."
+source_notebook = "notebooks/event_aligned_SalineLatencyTest1014_Minimum_2026-10-14_16-51-49.ipynb"
+recording = "Saline/SalineLatencyTest1014/Minimum/2026-10-14_16-51-49"
+recording_index = 0
+stream = ""
+line_labels = { "0" = "trigger", "2" = "digital input", "3" = "OpenEphys detection time" }
+
+[events]
+ttl_line = 0
+edge = "rising"
+merge_ms = 1.0
+min_width_ms = 0.0
+
+[cut]
+channel = "A_CH5"
+pre_ms = 20.0
+post_ms = 50.0
+band = []
+norm = "baseline"
+base_ms = 10.0
+pad_ms = 200.0
+max_events = 2000
+scale = 0.0
+
+[latency]
+ref_line = 3
+ref_edge = "rising"
+ref_merge_ms = 0.0
+max_lat_ms = 50.0
+lat_bin_ms = 0.5
+
+[raw]
+raw_channel = ""
+raw_pre_ms = 5.0
+raw_post_ms = 25.0
+raw_alpha = 0.12
+
+[chain]
+audio_line = 2
+trig_line = 3
+stim_line = 0
+stim_merge_ms = 1.0
+stim_min_ms = 0.0
+
+[detector_input]
+stream = "LFPStream"
+channel = "LFP_A_CH5"
+pre_ms = 1.0
+post_ms = 6.0
+din_label = "digital input (TTL6)"

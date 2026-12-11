@@ -1,0 +1,36 @@
+# Ported from notebooks/latency_head_to_head_1031.ipynb. Paths are relative to data_root in paths.toml.
+analysis = "latency_head_to_head"
+title = "Closed-loop latency, 2026-10-31: head-to-head comparisons"
+notes = """Six saline recordings (`SalineLatencyTest1031`), three per acquisition system, one recording per condition. The stimulation
+trigger is read back on TTL2 for the LaserHat and on TTL8 for the Arduino. Trials come from one recording per condition, so a p
+value says how well that recording pair is separated, not how a setup behaves in general.
+
+- **GLANCE-32s vs Intan-32s** (both macOS): the cleanest system comparison; only the system changes, apart from the input channel.
+- **GLANCE-32s vs GLANCE-64s**: the operating system changes with the buffer (macOS CoreAudio 32 vs Windows DirectSound 64), so
+  this difference cannot be given to either alone.
+- **GLANCE-ARDUINO vs Intan-ARDUINO** (both Windows): the system comparison on the Arduino output.
+- **GLANCE-ARDUINO vs GLANCE-64s** (both Windows): the output device, its trigger read back on a different line (TTL8 vs TTL2).
+- **GLANCE-64s vs Intan-ARDUINO**: system and output device change together."""
+base = "Saline/SalineLatencyTest1031"
+lockout_s = 1.0          # pulse_lockout in every recording's settings.xml
+pairs = [["GLANCE-96kHz-32s", "Intan-96kHz-32s"],
+         ["GLANCE-96kHz-32s", "GLANCE-96kHz-64s"],
+         ["GLANCE-96kHz-64s-ARDUINO", "Intan-96kHz-64s-ARDUINO"],
+         ["GLANCE-96kHz-64s-ARDUINO", "GLANCE-96kHz-64s"],
+         ["GLANCE-96kHz-64s", "Intan-96kHz-64s-ARDUINO"]]
+
+[conditions]             # (input, detection, stimulation trigger) TTL lines: LaserHat (3, 1, 2), Arduino (3, 1, 8)
+"GLANCE-96kHz-32s" = [3, 1, 2]
+"GLANCE-96kHz-64s" = [3, 1, 2]
+"GLANCE-96kHz-64s-ARDUINO" = [3, 1, 8]
+"Intan-96kHz-32s" = [3, 1, 2]
+"Intan-96kHz-64s" = [3, 1, 2]
+"Intan-96kHz-64s-ARDUINO" = [3, 1, 8]
+
+[colors]
+"GLANCE-96kHz-32s" = "#0072B2"
+"GLANCE-96kHz-64s" = "#56B4E9"
+"GLANCE-96kHz-64s-ARDUINO" = "#009E73"
+"Intan-96kHz-32s" = "#D55E00"
+"Intan-96kHz-64s" = "#E69F00"
+"Intan-96kHz-64s-ARDUINO" = "#CC79A7"

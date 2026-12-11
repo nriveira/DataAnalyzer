@@ -1,0 +1,13 @@
+# Ported from notebooks/detection_methods.ipynb. Paths are relative to data_root in paths.toml.
+analysis = "detection_methods"
+title = "Detection methods from the raw data: Oct062026_StimTestAndRecord 2026-10-06_15-29-14"
+notes = """On this recording the from-scratch methods and the viewer's saved results agreed on 278/278 ripples and 19/19 dentate spikes
+within 25 ms, and on 18 high-theta epochs / 62 s. When they disagree the usual causes are a different `auto` channel (each method
+picks its own; both are printed), the Events tab's time ranges, or events within a second of either end."""
+recording = "D4/Oct062026_StimTestAndRecord/2026-10-06_15-29-14/Record Node 110"
+stream = "BroadbandStream-A"
+target_hz = 1250.0
+tol_ms = 25.0
+ripple_channel = ""       # empty: the contact whose 120–200 Hz band carries the most power
+dentate_channel = ""      # empty: the contact with the largest positive 1–200 Hz peaks
+theta_channel = ""        # empty: the contact with the most 5–12 Hz amplitude

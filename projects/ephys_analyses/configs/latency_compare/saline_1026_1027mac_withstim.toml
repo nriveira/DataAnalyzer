@@ -1,0 +1,21 @@
+# Ported from notebooks/latency_compare.ipynb. Paths are relative to data_root in paths.toml.
+analysis = "latency_compare"
+title = "Closed-loop latency: every session compared"
+notes = """The latency_session measurement on every Open Ephys session (`2026-…`) in `folders`. Settings are read from each recording's
+settings.xml, so a new session needs no entry: put it in one of the folders, or add a folder. `buffer` is *small* below 1 ms of
+audio buffer (CoreAudio 32 @ 96k, DirectSound 64 @ 96k) and *large* above (CoreAudio 160 @ 48k, Windows Audio 144 @ 48k).
+Pooled by `group_keys`, within each acquisition system for every other key (Intan and GLANCE differ by ~11 ms in the
+stimulation stage, so pooling the two would compare the mix of systems rather than the setting)."""
+base = "Saline"
+folders = ["SalineLatencyTest1026", "SalineLatencyTest1027MAC", "SalineTestWithStim"]
+skip = []
+max_ms = 50.0
+merge_ms = 1.0
+min_ms = 0.05
+threshold_sd = 20.0
+group_keys = ["system", "os", "buffer", "folder"]
+within = "system"
+stim_folder = "SalineTestWithStim"     # sessions where the stimulus reached the electrodes (macOS)
+
+[t_range]
+"2026-10-26_13-44-54" = [0.0, 557.0]   # from 557 s the trigger line ran a free 560 ms train

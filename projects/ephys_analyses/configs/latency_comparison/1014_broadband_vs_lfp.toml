@@ -1,0 +1,36 @@
+# Ported from notebooks/latency_comparison.ipynb. Paths are relative to data_root in paths.toml.
+analysis = "latency_comparison"
+title = "Closed-loop latency, compared across sessions (SalineLatencyTest1014)"
+notes = """Broadband against LFP detector input (linear and minimum phase), and the broadband setup with a 480-sample audio buffer.
+The audio buffer size (settings.xml `<AUDIO bufferSize>`) is 192 samples (4 ms) unless the label says otherwise."""
+stim_merge_ms = 1.0          # each trigger is recorded as two pulses 0.2 ms apart
+max_lat_ms = 50.0
+grid_ms = 10.0               # the tick the trigger waits for
+group_keys = ["group"]       # no session has a group here: no pooled section
+
+[session_defaults]
+stream = "BroadbandStream"   # every TTL time is read on this stream's clock
+show = "A_CH5"               # broadband electrode the test pulse and the artefact are shown on
+audio = ["GLANCE Neuro", 6]  # (source processor, TTL line): the digital input
+trigger = ["Ripple Detector", 8]   # the OpenEphys detection time
+stim = ["GLANCE Neuro", 2]   # the trigger
+
+[[sessions]]
+label = "Broadband"
+path = "Saline/SalineLatencyTest1014/Broadband/2026-10-14_16-35-07"
+input = ["BroadbandStream", "A_CH5"]
+
+[[sessions]]
+label = "LFP, linear phase"
+path = "Saline/SalineLatencyTest1014/Linear/2026-10-14_16-40-34"
+input = ["LFPStream", "LFP_A_CH5"]
+
+[[sessions]]
+label = "LFP, minimum phase"
+path = "Saline/SalineLatencyTest1014/Minimum/2026-10-14_16-51-49"
+input = ["LFPStream", "LFP_A_CH5"]
+
+[[sessions]]
+label = "Broadband, buffer 480"
+path = "Saline/SalineLatencyTest1014/BufferSize/2026-10-15_09-48-35"
+input = ["BroadbandStream", "A_CH5"]

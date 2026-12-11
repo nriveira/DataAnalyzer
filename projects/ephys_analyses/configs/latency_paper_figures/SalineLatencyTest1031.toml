@@ -1,0 +1,39 @@
+# Ported from notebooks/latency_paper_figures_1031.ipynb. Paths are relative to data_root in paths.toml.
+# The figures go to output/latency_paper_figures/SalineLatencyTest1031/ (the notebook wrote notebooks/figures/latency_paper_1031/).
+analysis = "latency_paper_figures"
+title = "Closed-loop latency, paper figures (SalineLatencyTest1031)"
+notes = """Only the full latency is shown: input TTL pulse → stimulation trigger pulse, per trial.
+**Figure 1**: (a) GLANCE-Windows vs Intan-Windows (GLANCE-96kHz-64s vs Intan-96kHz-64s-ARDUINO), (b) GLANCE-Windows vs GLANCE-Mac
+(GLANCE-96kHz-64s vs GLANCE-96kHz-32s). **Figure 2**: LASERHAT vs ARDUINO (GLANCE-96kHz-64s vs GLANCE-96kHz-64s-ARDUINO).
+Each figure as histograms and as cumulative distributions, saved as PDF, SVG and PNG."""
+base = "Saline/SalineLatencyTest1031"
+x_label = "Input TTL pulse → stimulation trigger pulse (ms)"
+
+[recordings]             # (input, detection, trigger) lines: the LaserHat's trigger on TTL2, the Arduino's on TTL8
+"GLANCE-96kHz-64s" = [3, 1, 2]
+"GLANCE-96kHz-32s" = [3, 1, 2]
+"GLANCE-96kHz-64s-ARDUINO" = [3, 1, 8]
+"Intan-96kHz-64s-ARDUINO" = [3, 1, 8]
+
+[labels]
+"GLANCE-96kHz-64s" = "GLANCE-Windows"
+"GLANCE-96kHz-32s" = "GLANCE-Mac"
+"Intan-96kHz-64s-ARDUINO" = "Intan-Windows"
+"GLANCE-96kHz-64s-ARDUINO" = "GLANCE-Windows-ARDUINO"
+
+[colors]                 # the same colours as latency_head_to_head
+"GLANCE-96kHz-32s" = "#0072B2"
+"GLANCE-96kHz-64s" = "#56B4E9"
+"GLANCE-96kHz-64s-ARDUINO" = "#009E73"
+"Intan-96kHz-64s-ARDUINO" = "#CC79A7"
+
+[[figures]]
+name = "figure1"
+pairs = [["GLANCE-96kHz-64s", "Intan-96kHz-64s-ARDUINO"], ["GLANCE-96kHz-64s", "GLANCE-96kHz-32s"]]
+
+[[figures]]
+name = "figure2"         # compares only the output device, so it names the recordings by that
+pairs = [["GLANCE-96kHz-64s", "GLANCE-96kHz-64s-ARDUINO"]]
+[figures.labels]
+"GLANCE-96kHz-64s" = "LASERHAT"
+"GLANCE-96kHz-64s-ARDUINO" = "ARDUINO"

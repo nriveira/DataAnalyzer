@@ -1,0 +1,76 @@
+# 12-01 and 12-02 (RecordWVideo; the videos are not used) against the last two 11-20 sessions, to see where the probe is now.
+# No stimulation in these sessions (TTL2 exclusion kept, harmless).
+# 'py:<literal>' is a Python literal (None, a tuple, a table with tuple keys).
+analysis = "where_am_i"
+title = "Where am I? Depth in the hippocampus from theta and sharp-wave-ripple profiles"
+notes = """A linear probe crossing dorsal CA1 sees the same events differently at every depth, and a few of those
+differences are anatomical landmarks. This notebook measures each one along the probe and says which it finds:
+
+| landmark | what it looks like on the probe | where it is |
+|---|---|---|
+| **ripple layer** | 120–250 Hz power during rest peaks on one or two neighbouring contacts | *stratum pyramidale* |
+| **sharp-wave reversal** | the 1–40 Hz deflection at each ripple is positive above, negative below | just below *s. pyramidale* |
+| **sharp-wave sink** | the strongest CSD sink at ripple time | *s. radiatum* (Schaffer collateral input) |
+| **theta phase reversal** | theta phase turns by up to ~180° between neighbouring contacts | from *s. pyramidale* through *s. radiatum* |
+| **theta amplitude maximum / theta sink** | the largest theta, with a strong CSD sink on the theta cycle | around the hippocampal fissure / *s. lacunosum-moleculare* |
+
+Distances between them depend on species and position along the hippocampus (in rat dorsal CA1 the fissure lies
+roughly 400–500 µm below *s. pyramidale*, in mouse roughly 250–350 µm), so the notebook reports each landmark's height
+above the probe tip and leaves the anatomy to you. When the probe is moved between recordings, section 6 measures by how
+much from depth profiles of the tissue (where the spikes are), which also lets landmarks found in one recording be
+carried to the other. Section 8 asks whether a probe without CA1 landmarks is above CA1 (cortex) or below it (dentate).
+
+Two things decide whether these landmarks can be seen at all:
+
+- **A shared signal.** Everything is recorded against one reference. A rhythm that every contact shows at nearly the
+  same amplitude and phase is either carried by the reference itself (a screw over the hippocampus picks up theta) or a
+  real field that changes little over the probe — volume-conducted from a generator some distance away, as hippocampal
+  theta is in the cortex above it. With the reference on the **cerebellum** (these recordings), which carries little
+  theta, it is the second: the probe sits in a smooth field, and that alone says no theta generator is on the probe. Section 3 measures how much of each band is shared, and the profiles are drawn both
+  as recorded and with the probe-wide median removed. The **CSD** (second difference across depth) does not depend on
+  the reference at all.
+- **The probe geometry.** The A1x32-Poly2 has two staggered columns 43 µm apart; contacts alternate between them every
+  25 µm. A CSD over the 25 µm sequence mixes the columns, so it is also computed within each column (50 µm spacing)."""
+source_notebook = "notebooks/where_am_i_20261102.ipynb (settings copied for 11-10, then 11-19, 11-20, 12-02)"
+
+[params]
+BASE = "data:U1"
+RECORDINGS = [
+  { "label" = "11-20 12:12", "path" = "data:U1/20261120ProbeMove/2026-11-20_12-12-50/Record Node 110", "stream" = "BroadbandStream-A" },
+  { "label" = "11-20 16:23", "path" = "data:U1/20261120ProbeMove/2026-11-20_16-23-50/Record Node 110", "stream" = "BroadbandStream-A" },
+  { "label" = "12-01 15:20", "path" = "data:U1/20261202ProbeMove/2026-12-01_15-20-39/Record Node 110", "stream" = "BroadbandStream-A" },
+  { "label" = "12-02 11:00", "path" = "data:U1/20261202ProbeMove/2026-12-02_11-00-05/Record Node 110", "stream" = "BroadbandStream-A" },
+]
+EXCLUDE_TTL = [2]
+EXCLUDE_MS = 200.0
+FS_TARGET = 1250.0
+THETA = "py:(6.0, 10.0)"
+DELTA = "py:(1.0, 4.0)"
+THETA_TOP = 0.2
+RIPPLE = "py:(120.0, 250.0)"
+SHARP = "py:(1.0, 40.0)"
+NSS_HIGH = 5.0
+NSS_LOW = 2.0
+RIP_MS = "py:(15.0, 100.0)"
+MIN_EVENTS = 20
+BANDS = { "delta" = "py:(1.0, 4.0)", "theta" = "py:(6.0, 10.0)", "beta 15\u201330" = "py:(15, 30)", "gamma 30\u201380" = "py:(30, 80)", "ripple" = "py:(120.0, 250.0)" }
+KNOWN_MOVES = "py:{('11-20 12:12', '11-20 16:23'): 0.0, ('11-20 16:23', '12-01 15:20'): 0.0, ('12-01 15:20', '12-02 11:00'): 0.0}"   # user: no turning after 11-20
+MIN_UNIT_CONTACTS = 3
+MAX_SHIFT_UM = 425.0
+SEG_S = 20.0
+N_SEG = 8
+SPIKE_BAND = "py:(300.0, 3000.0)"
+SPIKE_SD = 4.5
+ARTEFACT_N = 8
+TIP_N = 4
+MUA_BIN_MS = 1.0
+MUA_SMOOTH_MS = 20.0
+DOWN_MS = "py:(50.0, 1000.0)"
+DOWN_Q = 0.05
+SPINDLE = "py:(10.0, 16.0)"
+GAMMA = "py:(30.0, 80.0)"
+DS_BAND = "py:(1.0, 200.0)"
+DS_FACTOR = 6.0
+DS_REFRACT_MS = 50.0
+DS_MAX_MS = 30.0
+DS_MIN_UV = 300.0

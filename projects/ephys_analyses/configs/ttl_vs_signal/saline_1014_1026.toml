@@ -1,0 +1,92 @@
+# Ported from notebooks/ttl_vs_signal.ipynb. Paths are relative to data_root in paths.toml.
+analysis = "ttl_vs_signal"
+title = "Does the digital-input TTL mark when the test pulse was recorded?"
+notes = """Every test pulse is found in the signal itself, then paired with the nearest digital-input edge. The LFP sessions are
+checked on the broadband stream: the question is about the TTL against the recorded signal, not about the LFP path."""
+thr_uv = 1000.0          # a rise of more than this above the mean of the base_ms window before it is a pulse
+base_ms = [2.0, 0.5]     # baseline window: from 2 ms to 0.5 ms before each sample
+dead_ms = 20.0           # one pulse per this much time (the test pulse is 1 ms, the artefact follows within ~10 ms)
+match_ms = 5.0           # a pulse belongs to a digital-input edge within this distance
+art_ms = [-0.5, 3.0]     # a pulse starting this far (ms) after a trigger edge is that trigger's stimulus artefact
+
+[session_types.G1014]
+stream = "BroadbandStream"
+channel = "A_CH5"
+din = ["GLANCE Neuro", 6]
+trg = ["GLANCE Neuro", 2]
+[session_types.G1026]
+stream = "BroadbandStream"
+channel = "A_CH1"
+din = ["GLANCE Neuro", 3]
+trg = ["GLANCE Neuro", 2]
+[session_types.I1026]
+stream = "Rhythm Data"
+channel = "CH1"
+din = ["Intan RHD USB", 3]
+trg = ["Intan RHD USB", 2]
+
+[[sessions]]
+type = "G1014"
+day = "10-14"
+label = "10-14 Broadband"
+path = "Saline/SalineLatencyTest1014/Broadband/2026-10-14_16-35-07"
+
+[[sessions]]
+type = "G1014"
+day = "10-14"
+label = "10-14 LFP linear"
+path = "Saline/SalineLatencyTest1014/Linear/2026-10-14_16-40-34"
+
+[[sessions]]
+type = "G1014"
+day = "10-14"
+label = "10-14 LFP minimum"
+path = "Saline/SalineLatencyTest1014/Minimum/2026-10-14_16-51-49"
+
+[[sessions]]
+type = "G1014"
+day = "10-15"
+label = "10-15 Windows 144"
+path = "Saline/SalineLatencyTest1015/WindowsSound/2026-10-15_10-23-24"
+
+[[sessions]]
+type = "G1014"
+day = "10-15"
+label = "10-15 Windows 480"
+path = "Saline/SalineLatencyTest1015/WindowsSound/2026-10-15_10-27-24"
+
+[[sessions]]
+type = "G1014"
+day = "10-15"
+label = "10-15 DirectSound 64"
+path = "Saline/SalineLatencyTest1015/DirectAudio/2026-10-15_10-14-54"
+
+[[sessions]]
+type = "G1014"
+day = "10-15"
+label = "10-15 DirectSound 480"
+path = "Saline/SalineLatencyTest1015/DirectAudio/2026-10-15_10-18-46"
+
+[[sessions]]
+type = "G1026"
+day = "10-26"
+label = "10-26 GLANCE DirectSound"
+path = "Saline/SalineLatencyTest1026/2026-10-26_13-33-21"
+
+[[sessions]]
+type = "G1026"
+day = "10-26"
+label = "10-26 GLANCE Windows"
+path = "Saline/SalineLatencyTest1026/2026-10-26_13-44-54"
+
+[[sessions]]
+type = "I1026"
+day = "10-26"
+label = "10-26 Intan DirectSound"
+path = "Saline/SalineLatencyTest1026/2026-10-26_14-01-41"
+
+[[sessions]]
+type = "I1026"
+day = "10-26"
+label = "10-26 Intan Windows"
+path = "Saline/SalineLatencyTest1026/2026-10-26_14-13-43"

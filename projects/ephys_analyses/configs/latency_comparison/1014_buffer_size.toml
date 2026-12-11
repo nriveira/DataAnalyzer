@@ -1,0 +1,31 @@
+# Ported from notebooks/latency_comparison_buffer.ipynb (which still used the older stage names audio / trigger / stimulus
+# for digital input / OpenEphys detection time / trigger). Paths are relative to data_root in paths.toml.
+analysis = "latency_comparison"
+title = "Closed-loop latency vs the Open Ephys audio buffer size"
+notes = """The three `BufferSize` sessions share the broadband setup (detector input `A_CH5`) and differ in the GUI's audio buffer:
+480, 144 and 64 samples (10, 3 and 1.45 ms; the 64-sample session also switched the audio device from Windows Audio to
+DirectSound at 44.1 kHz)."""
+stim_merge_ms = 1.0
+max_lat_ms = 50.0
+grid_ms = 10.0
+group_keys = []              # the original had no pooled section
+
+[session_defaults]
+stream = "BroadbandStream"
+show = "A_CH5"
+audio = ["GLANCE Neuro", 6]
+trigger = ["Ripple Detector", 8]
+stim = ["GLANCE Neuro", 2]
+input = ["BroadbandStream", "A_CH5"]
+
+[[sessions]]
+label = "buffer 480 (10 ms)"
+path = "Saline/SalineLatencyTest1014/BufferSize/2026-10-15_09-48-35"
+
+[[sessions]]
+label = "buffer 144 (3 ms)"
+path = "Saline/SalineLatencyTest1014/BufferSize/2026-10-15_09-53-58"
+
+[[sessions]]
+label = "buffer 64 (1.45 ms, DirectSound)"
+path = "Saline/SalineLatencyTest1014/BufferSize/2026-10-15_10-00-31"

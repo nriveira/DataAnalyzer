@@ -1,0 +1,50 @@
+# Ported from notebooks/where_in_hippocampus.ipynb: the notebook's settings. Paths: 'data:<path>' is relative to data_root in paths.toml;
+# 'py:<literal>' is a Python literal (None, a tuple, a table with tuple keys).
+analysis = "where_in_hippocampus"
+title = "Where in the hippocampus are we?"
+notes = """The 10-31 recordings at their three depths, and the 30-minute recording of 11-02 12:26 two days later. The drive moved 7/8 of a
+turn (≈ 247 µm) between 11:39 and 12:04 and again between 12:20 and 13:16, and not otherwise on 10-31; whether it moved between
+10-31 13:30 and 11-02 is not given, so section 5 measures it. Raw traces and the 4–10 Hz traces are drawn at one recording per
+depth; the depth profiles use all nine. The kernel CSD of `theta_csd.ipynb` turned out close to the mean-centred LFP and is not used; section 4 has a direct CSD of the 4–10 Hz data, with how far contact gain errors move it.
+
+**Why this profile.** Hippocampal theta keeps its frequency but changes phase with depth: from *s. oriens* and *s. pyramidale* to
+the fissure and *s. lacunosum-moleculare* it turns by about 180°, through *s. radiatum*, where its amplitude passes through a
+minimum, and the amplitude is largest near the fissure. Phase needs no ripples and no spikes, and it is measured against another
+contact, so a shared signal from the reference does not set it.
+
+**Stitching.** The probe spans 775 µm, the two moves add 494 µm. Height is put in tissue coordinates, height above the *13:30*
+tip: `y = z + 494 − moved`. Recordings at different depths each have their own reference contact, so each is rotated by one
+constant angle to match the part of the tissue it shares with those already placed. If the moves are right, the curves overlap."""
+source_notebook = "notebooks/where_in_hippocampus.ipynb"
+
+[params]
+INK = "0.15"
+FLAG = "#D55E00"
+MARK = "#0072B2"
+GROUP = { "0" = "#0072B2", "247" = "#E69F00", "494" = "#009E73", "11-02" = "#CC79A7" }
+BASE = "data:U1/20261031TestDetection"
+COUPLED = ["A_CH30", "A_CH2", "A_CH31", "A_CH1", "A_CH32", "A_CH10"]
+TOTAL_MOVED = 494.0
+FS_TARGET = 1250.0
+THETA = "py:(6.0, 10.0)"
+LFP_BAND = "py:(1.0, 40.0)"
+TOP_FRAC = 0.2
+MIN_CYCLES = 3
+HALF_MS = 190.0
+OUTLIER_MAD = 6.0
+BAND = "py:(4.0, 10.0)"
+ALWAYS_OUT = ["A_CH25", "A_CH5", "A_CH21"]
+MIN_PLV = 0.5
+N_BOOT = 300
+SEED = 0
+LANE_UM = 25.0
+CSD_WIN_UM = 125.0
+CSD_GAIN_SD = 0.1
+MIN_OVERLAP_UM = 400.0
+SPK_BAND = "py:(300.0, 6000.0)"
+SPK_SD = 4.5
+SPK_ARTEFACT_N = 8
+SPK_MIN_HZ = 0.5
+SPK_SEG_S = 20.0
+SPK_NSEG = 8
+SPK_HALF_MS = 1.5

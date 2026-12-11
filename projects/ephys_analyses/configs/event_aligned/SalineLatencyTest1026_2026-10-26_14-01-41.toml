@@ -1,0 +1,53 @@
+# Ported from notebooks/event_aligned_SalineLatencyTest1026_2026-10-26_14-01-41.ipynb. Recording paths are relative to data_root in paths.toml.
+analysis = "event_aligned"
+title = "Event-aligned responses: SalineLatencyTest1026_2026-10-26_14-01-41"
+notes = "**Run on `SalineLatencyTest1026/2026-10-26_14-01-41`** (Record Node 121, Rhythm Data): acquisition through **Intan RHD USB**, Open Ephys audio device **DirectSound, 64 samples at 96 kHz (0.67 ms)**. Ripple Detector input `CH1` (`ripple_input` 1); the digital input (the audio test pulse) on `TTL3`, the OpenEphys detection time on Ripple Detector `TTL1`, the trigger on `TTL2` (one 178 ms pulse per detection). Compared with the other three sessions in `latency_comparison_1026.ipynb`. Outputs saved; re-running needs the drive mounted."
+source_notebook = "notebooks/event_aligned_SalineLatencyTest1026_2026-10-26_14-01-41.ipynb"
+recording = "Saline/SalineLatencyTest1026/2026-10-26_14-01-41"
+recording_index = 0
+stream = ""
+line_labels = { "0" = "trigger", "1" = "digital input", "2" = "OpenEphys detection time" }
+
+[events]
+ttl_line = 0
+edge = "rising"
+merge_ms = 0.0
+min_width_ms = 1.0
+
+[cut]
+channel = "CH1"
+pre_ms = 20.0
+post_ms = 50.0
+band = []
+norm = "baseline"
+base_ms = 10.0
+pad_ms = 200.0
+max_events = 2000
+scale = 0.0
+
+[latency]
+ref_line = 2
+ref_edge = "rising"
+ref_merge_ms = 0.0
+max_lat_ms = 50.0
+lat_bin_ms = 0.5
+
+[raw]
+raw_channel = ""
+raw_pre_ms = 5.0
+raw_post_ms = 25.0
+raw_alpha = 0.06
+
+[chain]
+audio_line = 1
+trig_line = 2
+stim_line = 0
+stim_merge_ms = 0.0
+stim_min_ms = 1.0
+
+[detector_input]
+stream = ""
+channel = "CH1"
+pre_ms = 1.0
+post_ms = 6.0
+din_label = "digital input"

@@ -1,0 +1,57 @@
+# Ported from notebooks/latency_comparison_1026.ipynb. Paths are relative to data_root in paths.toml.
+analysis = "latency_comparison"
+title = "Closed-loop latency: Windows Audio vs DirectSound, GLANCE vs Intan (SalineLatencyTest1026)"
+notes = """A 2 × 2 design: two acquisition systems (**GLANCE** and the **Intan RHD USB** board) × two Open Ephys audio drivers
+(**DirectSound**, 64 samples at 96 kHz, and **Windows Audio**, 144 samples at 48 kHz). The digital input is `TTL3`, the
+OpenEphys detection time Ripple Detector `TTL1` (`ripple_input` 1) and the trigger `TTL2`, one 178 ms pulse per detection.
+Pooled twice, by driver and by system."""
+stim_merge_ms = 0.0          # one trigger pulse per detection here
+stim_min_ms = 1.0            # drops a 0.03 ms glitch on TTL2
+max_lat_ms = 50.0
+grid_ms = 10.0
+group_keys = ["driver", "system"]
+
+[[sessions]]
+label = "GLANCE · DirectSound 64 @ 96k"
+system = "GLANCE"
+driver = "DirectSound"
+path = "Saline/SalineLatencyTest1026/2026-10-26_13-33-21"
+stream = "BroadbandStream"
+show = "A_CH1"
+audio = ["GLANCE Neuro", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["GLANCE Neuro", 2]
+
+[[sessions]]
+label = "GLANCE · Windows 144 @ 48k"
+system = "GLANCE"
+driver = "Windows Audio"
+path = "Saline/SalineLatencyTest1026/2026-10-26_13-44-54"
+t_range = [0.0, 557.0]       # from 557 s the trigger line ran a free 560 ms train, unrelated to the detections
+stream = "BroadbandStream"
+show = "A_CH1"
+audio = ["GLANCE Neuro", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["GLANCE Neuro", 2]
+
+[[sessions]]
+label = "Intan · DirectSound 64 @ 96k"
+system = "Intan RHD USB"
+driver = "DirectSound"
+path = "Saline/SalineLatencyTest1026/2026-10-26_14-01-41"
+stream = "Rhythm Data"
+show = "CH1"
+audio = ["Intan RHD USB", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["Intan RHD USB", 2]
+
+[[sessions]]
+label = "Intan · Windows 144 @ 48k"
+system = "Intan RHD USB"
+driver = "Windows Audio"
+path = "Saline/SalineLatencyTest1026/2026-10-26_14-13-43"
+stream = "Rhythm Data"
+show = "CH1"
+audio = ["Intan RHD USB", 3]
+trigger = ["Ripple Detector", 1]
+stim = ["Intan RHD USB", 2]

@@ -1,0 +1,38 @@
+# Ported from notebooks/latency_comparison_audio.ipynb. Paths are relative to data_root in paths.toml.
+analysis = "latency_comparison"
+title = "Closed-loop latency: Windows Audio vs DirectSound (SalineLatencyTest1015)"
+notes = """Four broadband sessions (detector input `A_CH5`), two per Open Ephys audio device, each device at a small buffer and at
+480 samples: **Windows Audio** at 48 kHz (144 samples = 3 ms; 480 = 10 ms) and **DirectSound** at 96 kHz (64 = 0.67 ms;
+480 = 5 ms). The pooled section pools each device, which mixes the two buffer sizes: read it beside the per-session rows."""
+stim_merge_ms = 1.0
+max_lat_ms = 50.0
+grid_ms = 10.0
+group_keys = ["group"]
+
+[session_defaults]
+stream = "BroadbandStream"
+show = "A_CH5"
+audio = ["GLANCE Neuro", 6]
+trigger = ["Ripple Detector", 8]
+stim = ["GLANCE Neuro", 2]
+input = ["BroadbandStream", "A_CH5"]
+
+[[sessions]]
+label = "Windows 144 @ 48k (10-23-24)"
+group = "Windows Audio"
+path = "Saline/SalineLatencyTest1015/WindowsSound/2026-10-15_10-23-24"
+
+[[sessions]]
+label = "Windows 480 @ 48k (10-27-24)"
+group = "Windows Audio"
+path = "Saline/SalineLatencyTest1015/WindowsSound/2026-10-15_10-27-24"
+
+[[sessions]]
+label = "DirectSound 64 @ 96k (10-14-54)"
+group = "DirectSound"
+path = "Saline/SalineLatencyTest1015/DirectAudio/2026-10-15_10-14-54"
+
+[[sessions]]
+label = "DirectSound 480 @ 96k (10-18-46)"
+group = "DirectSound"
+path = "Saline/SalineLatencyTest1015/DirectAudio/2026-10-15_10-18-46"

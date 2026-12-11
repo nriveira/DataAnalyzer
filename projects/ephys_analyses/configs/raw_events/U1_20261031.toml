@@ -1,0 +1,39 @@
+# Ported from notebooks/raw_events.ipynb: the notebook's settings. Paths: 'data:<path>' is relative to data_root in paths.toml;
+# 'py:<literal>' is a Python literal (None, a tuple, a table with tuple keys).
+analysis = "raw_events"
+title = "Raw traces on every electrode site"
+notes = """Theta and the other events of the two latest depths, on **all 32 contacts**, as recorded: Record Node 110 (Channel Map
+only), 30 kHz, no filter, no re-referencing, referenced to the cerebellum. Each trace only has its own median over the
+window taken off so it sits on its lane. Lanes are drawn at the contact's height above the tip, so the zigzag's two sides
+alternate; every figure states its µV per lane (25 µm).
+
+Contacts the channel check flags or the theta CSD left out are drawn, not hidden, in vermillion. The contact an event was
+detected on, or the theta reference, is blue.
+
+So that the examples are not only the best ones, each event type shows ranks across its strength: the strongest, then the
+90th, 75th, 50th and 25th percentile. The last panel is the mean of the raw traces over the events. Online detections
+have no strength of their own, so those are taken evenly through the recording."""
+source_notebook = "notebooks/raw_events.ipynb"
+
+[params]
+INK = "0.15"
+FLAG = "#D55E00"
+MARK = "#0072B2"
+BASE = "data:U1/20261031TestDetection"
+RECORDINGS = [
+  { "label" = "10-31 12:20", "path" = "data:U1/20261031TestDetection/2026-10-31_12-20-32/Record Node 110", "pyr" = "A_CH6", "det" = "A_CH20", "pos" = "py:None", "exclude" = [] },
+  { "label" = "10-31 13:30", "path" = "data:U1/20261031TestDetection/2026-10-31_13-30-58/Record Node 110", "pyr" = "A_CH12", "det" = "A_CH12", "pos" = "A_CH11", "exclude" = ["A_CH30", "A_CH2", "A_CH31", "A_CH1", "A_CH32", "A_CH10"] },
+]
+STREAM = "BroadbandStream-A"
+FS_LFP = 1250.0
+THETA = "py:(6.0, 10.0)"
+TOP_FRAC = 0.2
+MIN_CYCLES = 3
+RANKS = "py:(100, 90, 75, 50, 25)"
+MAX_MEAN = 300
+LANE_UM = 25.0
+CLIP_LANES = 3.0
+FAST_HZ = 100.0
+LINE_HZ = 60.0
+PAD_S = 0.4
+SEED = 0

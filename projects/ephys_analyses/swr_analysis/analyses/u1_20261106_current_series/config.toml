@@ -1,0 +1,92 @@
+# U1, 2026-11-06: closed-loop stimulation, current series. The online Ripple Detector (input 19 = A_CH19) has the
+# same settings in every session; the stimulus current was 0, 60, 80, 100, 120 and again 0 µA (from the user).
+# The 0 µA sessions still sent the command pulse pairs on TTL2; they are the controls (`control = true`).
+title = "U1 closed-loop stimulation, current series 0–120 µA, 2026-11-06"
+
+[data]
+root = "/Volumes/Extreme/RippleDetection/U1/20261106STIMTEST"
+node = "Record Node 110"          # Channel Map only (raw, depth order); node 121 is band-passed 150–250 Hz
+fs = 1250.0                       # every analysis runs on the signal decimated to this rate
+
+[probe]
+name = "a1x32-poly2"
+# left out in every session on top of the automatic channel check:
+# the coupled group at 575–700 µm and A_CH3 (capacitive at 1 kHz in the 11-02 impedance test),
+# A_CH21 (open, 14.8 MΩ), A_CH5 and A_CH25 (flagged in most recordings)
+exclude = ["A_CH30", "A_CH2", "A_CH31", "A_CH1", "A_CH32", "A_CH10", "A_CH3", "A_CH21", "A_CH5", "A_CH25", "A_CH28"]
+# The automatic check is off here, so every session uses the same contacts. Its flags on these recordings were
+# borderline and changed from session to session: A_CH19 (the layer, 400 µm) has ~1.4× its neighbours' >300 Hz power
+# in every session, controls included (spiking at the layer); A_CH14/15/16/18 fall just under the correlation rule in
+# one or two sessions (r 0.80–0.95 against a median of 0.95–0.99; at 120 µA the sampled stretches contain stimuli);
+# in the last session A_CH21 (excluded, open) became very noisy and made A_CH12/A_CH22 look quiet. Only A_CH28 is
+# flagged in all six sessions; it is added to the list above.
+auto_check = false
+
+[detection]
+online_source = "Ripple Detector"
+online_line = 1
+online_contact = "A_CH19"         # ripple_input 19 on the un-mapped branch = headstage input 19
+layer = ["A_CH14", "A_CH19", "A_CH15"]               # 375–425 µm: largest ripple power at the online detections in every session
+radiatum = ["A_CH7", "A_CH26", "A_CH8"]              # 175–225 µm, ~200 µm below the layer (the sharp wave grows toward the tip)
+consensus_sd = 3.0
+artefact_factor = 10.0           # samples where the median over contacts of |x − median| / robust SD exceeds this are unusable (± 0.5 s)
+contact_artefact_factor = 20.0   # and, for the contacts a detector reads, samples beyond this many robust SDs on that contact
+match_before_ms = 20.0            # an online detection matches an offline event from start − this ...
+match_after_ms = 20.0             # ... to end + this
+
+[stimulation]
+source = "GLANCE"                 # stimulator command read back on the acquisition board
+line = 2
+train_gap_ms = 50.0               # pulses closer than this are one stimulus (the pair of 0.1 ms pulses)
+max_latency_ms = 50.0             # a detection counts as stimulated when a stimulus follows within this
+blank_ms = [-1.0, 5.0]            # electrical artefact replaced by a slope-matched cubic, from onset − 1 ms to offset + 5 ms
+blank_max_width_ms = 5.0          # only stimuli shorter than this are blanked
+
+
+[[sessions]]
+folder = "2026-11-06_17-04-37"
+label = "0 µA (1)"
+current_uA = 0
+control = true                    # 0 µA: command pulses sent, no current
+notes = "0 µA per stimulus (user)"
+
+[[sessions]]
+folder = "2026-11-06_17-09-53"
+label = "60 µA"
+current_uA = 60
+notes = "60 µA per stimulus (user)"
+
+[[sessions]]
+folder = "2026-11-06_17-15-30"
+label = "80 µA"
+current_uA = 80
+notes = "80 µA per stimulus (user)"
+
+[[sessions]]
+folder = "2026-11-06_17-21-40"
+label = "100 µA"
+current_uA = 100
+notes = "100 µA per stimulus (user)"
+
+[[sessions]]
+folder = "2026-11-06_17-27-43"
+label = "120 µA"
+current_uA = 120
+notes = "120 µA per stimulus (user)"
+
+[[sessions]]
+folder = "2026-11-06_17-33-03"
+label = "0 µA (2)"
+current_uA = 0
+control = true                    # 0 µA: command pulses sent, no current
+notes = "0 µA per stimulus (user)"
+
+[sorting]                         # python sort_units.py (SpikeInterface + MountainSort5; see swr_analysis/sorting.py)
+band = [300.0, 6000.0]
+artifact_ms = [1.0, 5.0]          # stimulus artefact zeroed from 1 ms before to 5 ms after each stimulus
+detect_threshold = 5.5            # in SDs of the whitened signal
+snippet_mask_radius_um = 60.0
+training_duration_sec = 600.0     # spread uniformly over the six concatenated sessions
+min_snr = 4.0                     # a unit is "good" with SNR ≥ this, ISI violation ratio ≤ max, presence ≥ min
+max_isi_violations_ratio = 0.5
+min_presence_ratio = 0.8

@@ -1,0 +1,42 @@
+# Ported from notebooks/swr_methods_20261102.ipynb: the notebook's settings. Paths: 'data:<path>' is relative to data_root in paths.toml;
+# 'py:<literal>' is a Python literal (None, a tuple, a table with tuple keys).
+analysis = "swr_methods"
+title = "U1, 11-02 12:26: five ways to detect sharp-wave ripples"
+notes = """`theta_swr_20261102.ipynb` ran one detector (150–250 Hz on every contact, then strict localization) and kept 13 events in
+34 minutes. Here the same recording goes through five detectors from the literature and from this project, each on the continuous
+data as recorded: **nothing is anchored to the TTL lines** (neither the online Ripple Detector's pulses nor the TTL3/TTL4 test
+markers are used, blanked or compared against); the share of events that happen to fall next to a test marker is only reported.
+
+| | method | signal | criterion |
+|---|---|---|---|
+| A | **NSS** (Buzsáki lab; FMAToolbox `FindRipples`) | one contact, 120–200 Hz, squared, 8.8 ms boxcar, normalised to mean / SD | peak > 5 SD, edges at 2 SD, 15–100 ms |
+| B | **NSS at 150–250 Hz** | the same, in the band this project's other analyses use | the same |
+| C | **Consensus trace** (Kay et al. 2016, Frank lab) | 150–250 Hz on the contacts of the presumed layer, squared, **summed across contacts**, Gaussian σ 4 ms, square root, z over the session | > 2 SD for ≥ 15 ms (and a 3 SD version) |
+| D | **Laminar** (this project, `swr_laminar`) | every good contact, ripple z minus the probe-wide median z, pooled around the layer it finds | enter 2.5, peak 5, 20–400 ms; probe-wide, mains and movement rejected |
+| E | **Sharp wave first** | 1–40 Hz, *s. radiatum* minus *s. pyramidale* (CAR-invariant bipolar) | radiatum more negative by > 3 robust SD for ≥ 20 ms; then: is there a ripple? |
+
+Every method's events are then measured the same way: rate at rest and in the theta state (ripples belong to rest), whether the
+ripple-band rise is **local** in depth or shared by the whole probe, overlap with the other methods, and by depth the ripple-band
+power and the 1–40 Hz wave at the event peaks."""
+source_notebook = "notebooks/swr_methods_20261102.ipynb"
+
+[params]
+INK = "0.15"
+FLAG = "#D55E00"
+MARK = "#0072B2"
+MCOL = { "A" = "#0072B2", "B" = "#56B4E9", "C" = "#009E73", "C3" = "#7FC97F", "D" = "#E69F00", "E" = "#CC79A7" }
+REC = { "label" = "11-02 12:26", "path" = "data:U1/20261102TestRecording/2026-11-02_12-26-04/Record Node 110", "stream" = "BroadbandStream-A" }
+COUPLED = ["A_CH30", "A_CH2", "A_CH31", "A_CH1", "A_CH32", "A_CH10"]
+CAPACITIVE = ["A_CH3"]
+ALWAYS_OUT = ["A_CH25", "A_CH5", "A_CH21"]
+LAYER = ["A_CH22", "A_CH11", "A_CH23"]
+RAD = ["A_CH18", "A_CH16", "A_CH17", "A_CH6"]
+FS = 1250.0
+RIP = "py:(150.0, 250.0)"
+SW_BAND = "py:(1.0, 40.0)"
+MATCH_MS = 25.0
+FAR_UM = 200.0
+LANE = 25.0
+FLAT_MS = 0.5
+METH = ["A", "B", "C3", "D", "E"]
+OUT = "path:figures/u1_20261102_swr_methods"
