@@ -8,3 +8,10 @@ __pycache__/
 
 # OS
 .DS_Store
+
+# per-project analysis output (figures, epochs)
+projects/*/output/
+projects/*/output_*/
+
+# generated figures
+notebooks/figures/
