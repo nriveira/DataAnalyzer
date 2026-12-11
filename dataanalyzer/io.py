@@ -126,7 +126,7 @@ class TimeSeries:
         """Samples ``lo:hi`` for several channels at once as an (hi-lo, m) float array in physical units."""
         idxs = list(range(self.n_channels)) if names is None else [self.index(c) for c in names]
         rows = self.data[lo:hi]
-        out = np.array(rows[:, idxs] if len(idxs) != self.n_channels else rows, dtype=float)
+        out = np.array(rows if idxs == list(range(self.n_channels)) else rows[:, idxs], dtype=float)
         if self.scale is not None:
             out *= self.scale[idxs]
         return out

@@ -167,6 +167,19 @@ def timeseries_window_and_scale():
 
 
 @test
+def timeseries_block_keeps_requested_order():
+    # asking for every channel in another order (e.g. depth order on an unmapped Record Node)
+    # must return them in that order, scaled per channel
+    t = np.arange(100) / 100.0
+    raw = np.column_stack([np.arange(100), np.arange(100) * 2, np.arange(100) * 3]).astype(np.int16)
+    ts = dio.TimeSeries(t, raw, ["a", "b", "c"], scale=[0.5, 1.0, 2.0], units=["uV"] * 3)
+    blk = ts.block(10, 20, ["c", "a", "b"])
+    for j, n in enumerate(["c", "a", "b"]):
+        assert np.allclose(blk[:, j], ts.channel(n)[10:20])
+    assert np.allclose(ts.block(10, 20), ts.block(10, 20, ["a", "b", "c"]))
+
+
+@test
 def csv_and_npy_roundtrip():
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "x.csv"
@@ -1692,6 +1705,8 @@ def latency_ttl_chain_and_stim_response():
               dict(source="Board", stream="S", line=2, on=pulses, off=pulses + 0.0001)]
     m = latency.measure(ts)
     assert m["n"] == {"input": 20, "detection": 21, "stimulation": 20, "matched": 20} and m["unmatched_det"] == 1
+    next(l for l in ts.ttl if l["line"] == 1)["on"] = np.r_[det, det, 11.5]   # stim_out on TTL1: same sample
+    assert latency.measure(ts)["n"]["detection"] == 21
     assert np.allclose(m["detection"], 0.3, atol=0.04) and np.allclose(m["full"], m["detection"] + m["stimulation"])
     assert np.allclose(m["t_stim"], stim, atol=1 / fs)
     r = latency.stim_response(ts, m["t_in"], t_stim=m["t_stim"])

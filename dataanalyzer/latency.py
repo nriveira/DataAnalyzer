@@ -23,6 +23,11 @@ within ``peak_ms`` of it. When the stimulation falls inside the input's artefact
 before the input pulse had decayed) nothing separates the two and those trials come back NaN, which
 ``stim_response`` reports as ``hidden``.
 
+The output differs between setups, hence ``lines``: a network trigger is read back on TTL2, an
+Arduino on TTL8 (``lines=(3, 1, 8)``). With ``stim_out`` set the Ripple Detector also writes its
+stimulation pulse to TTL1, on the same sample as the detection, so the line holds two rising edges
+per trial and each detection counts once.
+
 The stimulator may record one stimulus as two short pulses a fraction of a millisecond apart
 (``merge_ms`` joins them) and the trigger line carries the occasional glitch narrower than
 ``min_ms``.
@@ -106,7 +111,7 @@ def measure(ts: TimeSeries, max_ms: float = 50.0, merge_ms: float = 1.0, min_ms:
     the detection line is the Ripple Detector's, the other two the acquisition board's."""
     l_in, l_det, l_stim = lines
     t_in = rising(find_line(ts, l_in))
-    det = rising(find_line(ts, l_det, detector=True))
+    det = np.unique(rising(find_line(ts, l_det, detector=True)))   # the detector's stim output may share the line
     stim = rising(find_line(ts, l_stim), merge_ms=merge_ms, min_ms=min_ms)
     if t_range is not None:
         t_in, det, stim = (x[(x >= t_range[0]) & (x <= t_range[1])] for x in (t_in, det, stim))
